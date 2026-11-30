@@ -1,17 +1,17 @@
 <?php
-
 require_once "conexion.php";
 
-$concepto = $_POST['concepto'];
-$monto = $_POST['monto'];
-$categoria = $_POST['categoria'];
+$concepto  = trim($_POST['concepto'] ?? '');
+$categoria = $_POST['categoria'] ?? '';
+$monto     = (float) ($_POST['monto'] ?? 0);
 
-$sqlInsert = "INSERT INTO gastos (concepto, monto, categoria) VALUES (?, ?, ?)";
+$sql  = "INSERT INTO gastos (concepto, monto, categoria) VALUES (?, ?, ?)";
+$stmt = $conexion->prepare($sql);
+$stmt->bind_param("sds", $concepto, $monto, $categoria);
 
-$stmt = $conexion->prepare($sqlInsert);
-$stmt->bind_param("sis", $concepto, $monto, $categoria);
 if ($stmt->execute()) {
-header("Location:index.html?estado=exito");
+    header("Location: index.php?estado=exito");
 } else {
- header("Location:index.html?estado=error");
- }
+    header("Location: index.php?estado=error");
+}
+exit;

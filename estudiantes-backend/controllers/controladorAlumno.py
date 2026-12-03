@@ -61,7 +61,7 @@ def actualizar(id):
 
 
 # ELIMINAR ESTUDIANTE
-@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['DELETE'])
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['PUT'])
 def eliminar(id):
     try:
         softDeleteEstudiante(id)

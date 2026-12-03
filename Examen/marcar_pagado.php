@@ -22,4 +22,4 @@ $stmt->execute();
 header("Location: index.php");
 
 // Finalizamos la ejecución del archivo
-exit;
+exit; 
